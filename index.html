@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مؤسسة الرفاعي للصناعة والتجارة | حلول صناعية متكاملة</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- الهوية البصرية --- */
+        :root {
+            --primary-color: #5D4037;
+            --secondary-color: #8D6E63;
+            --accent-color: #C0AF50;
+            --accent-hover: #B3922D;
+            --light-bg: #FAF8F5;
+            --dark-text: #2D1B18;
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+            background-image: radial-gradient(#5d4037 0.5px, transparent 0.5px), radial-gradient(#5d4037 0.5px, var(--light-bg) 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            background-blend-mode: multiply;
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- شاشة التحميل (Preloader) --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--primary-color);
+            z-index: 99999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loader-content { position: relative; width: 150px; height: 150px; display: flex; justify-content: center; align-items: center; }
+        .loader-logo { 
+            width: 90px; height: 90px; z-index: 2; border-radius: 50%; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.3); object-fit: cover;
+            animation: breathe 2s infinite ease-in-out;
+        }
+        .wave {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--accent-color);
+            opacity: 0; animation: wave-animation 3s infinite linear;
+        }
+        .wave:nth-child(2) { animation-delay: 1s; }
+        .wave:nth-child(3) { animation-delay: 2s; }
+        @keyframes wave-animation { 0% { width: 0; height: 0; opacity: 1; border-width: 5px; } 100% { width: 250%; height: 250%; opacity: 0; border-width: 0px; } }
+        @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .loaded #preloader { opacity: 0; visibility: hidden; }
+        .loaded { overflow-y: auto; }
+
+        /* --- تحسينات عامة --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--secondary-color); border-radius: 5px; }
+        
+        .btn { transition: all 0.3s ease; font-weight: 700; }
+        .btn-gold { background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)); color: #fff; border: none; box-shadow: 0 4px 15px rgba(192, 175, 80, 0.4); }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(192, 175, 80, 0.6); color: #fff; }
+
+        .navbar { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .navbar-brand img { max-height: 50px; border-radius: 50%; }
+        .nav-link { font-weight: 600; margin: 0 5px; }
+        .nav-link:hover, .nav-link.active { color: var(--accent-color) !important; }
+
+        /* --- Hero Section --- */
+        .hero-section { 
+            background: linear-gradient(180deg, rgba(20, 30, 48, 0.85) 0%, rgba(93, 64, 55, 0.8) 100%), url('https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/421890230_1428294631373177_1194097068270619172_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=110&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=Oz1TCQ-BxmwQ7kNvwH_0pIJ&_nc_oc=AdnYzJB4XixE0DJdw1AwkjN4CIhN-jdgYHXi5uRrOHXgGl3ekIF0h1E86e7KwZRjCMk&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=Ovk8a-mRkwG1TX7d3gXAHQ&oh=00_AfmT3667XMj3qxvu53TfmwOPPQfDztL9pdZRqDW9-gar2w&oe=693FB81F'); 
+            background-size: cover; background-position: center; background-attachment: fixed; 
+            color: white; padding: 160px 0 120px; text-align: center; 
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 50% 100%, 0 95%);
+        }
+        .hero-title { font-size: 3.5rem; font-weight: 800; color: var(--accent-color); text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .section-title { color: var(--primary-color); position: relative; display: inline-block; margin-bottom: 50px; font-weight: 800; }
+        .section-title::after { content: ''; width: 50px; height: 4px; background: var(--accent-color); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-radius: 10px; }
+
+        /* --- Cards & Video --- */
+        .product-card { border: none; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; height: 100%; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .product-card img { height: 220px; object-fit: cover; width: 100%; transition: transform 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
+        .video-wrapper-fancy { border-radius: 20px; padding: 5px; background: linear-gradient(45deg, var(--primary-color), var(--accent-color)); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .video-inner-frame, .ratio iframe { border-radius: 15px; }
+
+        /* --- Icons & Animations --- */
+        .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; transition: 0.3s; text-decoration: none; }
+        .icon-btn.messenger { background: #0084FF; } .icon-btn.whatsapp { background: #25D366; }
+        .icon-btn:hover { transform: scale(1.1); }
+        
+        /* حركة طفو (Floating) لزر الواتساب الرئيسي */
+        @keyframes float-y {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .whatsapp-float { 
+            position: fixed; width: 55px; height: 55px; bottom: 25px; left: 25px; 
+            background: #25D366; color: #FFF; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+            z-index: 1000; transition: transform 0.3s;
+            animation: float-y 3s ease-in-out infinite; /* تطبيق الحركة */
+        }
+        .whatsapp-float:hover { animation-play-state: paused; transform: scale(1.1); color: #fff; }
+
+        /* حركة نبض (Pulse) لأيقونات البطاقات */
+        @keyframes pulse-soft {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .pulse-icon-anim {
+            animation: pulse-soft 2s infinite;
+        }
+
+        /* حركة دوران (Spin) لخلفية التروس */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-infinite {
+            animation: spin-slow 20s linear infinite;
+        }
+
+        /* --- Smart Menu --- */
+        .smart-contact-container { position: relative; display: inline-block; margin-top: 20px; }
+        .main-action-btn { width: 70px; height: 70px; border-radius: 50%; background: var(--accent-color); color: #fff; border: none; font-size: 28px; animation: pulse-gold 2s infinite; z-index: 10; position: relative; }
+        .social-popup-menu { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: 0.4s; }
+        .smart-contact-container.open .social-popup-menu { opacity: 1; pointer-events: auto; }
+        .smart-contact-container.open .social-item:nth-child(1) { transform: translateY(-80px); }
+        .smart-contact-container.open .social-item:nth-child(2) { transform: translateY(-130px); }
+        .smart-contact-container.open .social-item:nth-child(3) { transform: translateY(-180px); }
+        .smart-contact-container.open .social-item:nth-child(4) { transform: translateY(-230px); }
+        .social-item { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: absolute; bottom: 10px; left: 12px; color: #fff; text-decoration: none; transition: 0.3s; font-size: 20px; }
+        .si-whatsapp { background: #25D366; } .si-messenger { background: #0084FF; } .si-fb { background: #1877F2; } .si-insta { background: #E1306C; }
+
+        @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(192, 175, 80, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(192, 175, 80, 0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
+
+        /* --- Footer --- */
+        .footer { background: #2D1B18; color: #E0D0B8; padding: 60px 0 20px; }
+        .footer h5 { color: var(--accent-color); border-right: 3px solid var(--accent-color); padding-right: 10px; margin-bottom: 20px; }
+        .social-links a { margin: 0 8px; font-size: 1.2rem; color: #fff; transition: 0.3s; }
+        .social-links a:hover { color: var(--accent-color); transform: rotate(15deg) scale(1.2); } /* حركة عند الماوس */
+
+        /* ================================================================ */
+        /* --- تحسينات خاصة بالموبايل والأجهزة اللوحية (Responsive Fixes) --- */
+        /* ================================================================ */
+        @media (max-width: 991px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-section { padding: 140px 0 100px; }
+            .navbar-collapse { background: #fff; padding: 15px; border-radius: 0 0 15px 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+            .nav-item { margin-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-lead { font-size: 1.1rem; }
+            .section-title { font-size: 1.8rem; }
+            .hero-section { background-attachment: scroll; }
+            .product-card img { height: 180px; }
+            .feature-box { padding: 30px 15px; margin-bottom: 20px; }
+            .whatsapp-float { width: 50px; height: 50px; font-size: 26px; bottom: 20px; left: 20px; }
+            .modal-dialog { margin: 10px; }
+            .navbar-brand span { font-size: 0.9rem; }
+            .btn-lg { padding: 10px 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+            <img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/308647124_603850521439802_1770100278360064119_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=E8QlippjJnoQ7kNvwHqBmON&_nc_oc=AdkmvJCiASl9fQy4ihFGLuInOxB3EtBcOV0BP4vGaNQv7K8DwKHkIQRWfsXU-MHDSrs&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=Zk2SHwaY8n-s5Ovnbs2LYg&oh=00_Afms40hktD18mt5r_6wn-JuUK4r3iXoeCAGyz6qaRcZU-g&oe=693FC85A" alt="Logo" class="loader-logo">
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/308647124_603850521439802_1770100278360064119_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=E8QlippjJnoQ7kNvwHqBmON&_nc_oc=AdkmvJCiASl9fQy4ihFGLuInOxB3EtBcOV0BP4vGaNQv7K8DwKHkIQRWfsXU-MHDSrs&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=Zk2SHwaY8n-s5Ovnbs2LYg&oh=00_Afms40hktD18mt5r_6wn-JuUK4r3iXoeCAGyz6qaRcZU-g&oe=693FC85A" alt="شعار مؤسسة الرفاعي">
+                <span class="ms-2 fw-bold text-dark">مؤسسة الرفاعي <span style="color: var(--accent-color)">للصناعة والتجارة</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">خدماتنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">المنتجات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">اتصل بنا</a></li>
+                </ul>
+                <div class="d-flex ms-lg-3 mt-2 mt-lg-0">
+                    <a href="#contact" class="btn btn-gold rounded-pill px-4 py-2 w-100">تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section" id="hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10" data-aos="zoom-out-up" data-aos-duration="1200">
+                    <h1 class="hero-title">الريادة في صناعة خطوط الإنتاج</h1>
+                    <p class="hero-lead fs-4 opacity-75">نقدم أحدث الحلول التكنولوجية في مجال خطوط إنتاج الأعلاف، المطاحن، والمعدات الهندسية.</p>
+                    <div data-aos="fade-up" data-aos-delay="300" class="mt-4">
+                        <a href="#products" class="btn btn-gold btn-lg rounded-pill px-4 py-3 m-1 shadow">استعرض منتجاتنا</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 m-1">طلب استشارة</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-5" id="features">
+        <div class="container py-3">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title">مجالات التميز وشراكاتنا العالمية</h2>
+            </div>
+            <div class="row g-4 mt-2">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-box h-100">
+                        <div class="video-wrapper-mini mb-3">
+                            <div class="video-inner-frame">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fmhmwd.alrfa.y.911353%2Fposts%2Fpfbid02JjZjB3pL2hDpBLAKkAB1rEir6qEbrccH1AuLSZG1xmSbQgW6Wbz69u9mE7d6YWZcl&show_text=false&width=500" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <h4>صناعات هندسية</h4>
+                        <p class="text-muted small">تصنيع الصاج المثقب وشبك الكروم وخطوط البلاستيك.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-box h-100">
+                         <div class="video-wrapper-mini mb-3">
+                            <div class="video-inner-frame">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Frefae3005%2Fvideos%2F1219099244920189%2F&show_text=false&t=0" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <h4>دقة في التصنيع</h4>
+                        <p class="text-muted small">تقنيات حديثة لضمان الجودة العالية في جميع المراحل.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-box h-100">
+                        <div class="video-wrapper-mini mb-3">
+                            <div class="video-inner-frame">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fmhmwd.alrfa.y.911353%2Fposts%2Fpfbid034UJCxcoNCeDJePraQ9wCw6Uph3yvhCJKJEty1UfREu1QbZLLEeTtAfHfb6o164s9l&show_text=false&width=500" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <h4>حلول زراعية</h4>
+                        <p class="text-muted small">خطوط أعلاف، مطاحن دقيق، ومجارش عدس.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white" id="video-showcase">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">جولة في مشاريعنا</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10" data-aos="zoom-in">
+                    <div class="video-wrapper-fancy">
+                        <div class="video-inner-frame">
+                            <div class="ratio ratio-16x9">
+                                <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fmhmwd.alrfa.y.911353%2Fposts%2Fpfbid034UJCxcoNCeDJePraQ9wCw6Uph3yvhCJKJEty1UfREu1QbZLLEeTtAfHfb6o164s9l&show_text=false&t=0" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="products" style="position: relative;">
+        <div style="position: absolute; top: 50px; left: -50px; opacity: 0.03; color: var(--primary-color); font-size: 20rem; z-index: -1;">
+            <i class="fas fa-cogs spin-infinite"></i>
+        </div>
+
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">خطوط الإنتاج والمعدات</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card product-card">
+                        <div class="img-wrapper">
+                            <img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/480499722_1145481980609984_7763837763332539920_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=woO4haog2mcQ7kNvwFhTPKt&_nc_oc=AdkNyDFBhoqlqbkxicoU6zREHjr4sRHyuzw3lFl048w0h_Es27Z0B5xcI8C_MUTQxUs&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=wEAaaqyGjzOiW-jIsYDUKg&oh=00_AflsU6KCVVeJ-tTHsYvLBPuP5PGGWiTs_aJFjRaO8xJYNA&oe=693FB918" alt="وحدة معالجة">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="product-title card-title fs-5">وحدات المعالجة</h5>
+                            <p class="card-text text-muted flex-grow-1 small">تنظيف ومعالجة الحبوب بأعلى كفاءة.</p>
+                            <button class="btn btn-outline-dark rounded-pill btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modalProduct1">التفاصيل</button>
+                            <div class="contact-icons-row mt-3 pt-2 border-top">
+                                <a href="https://m.me/refae3005" target="_blank" class="icon-btn messenger mx-1 pulse-icon-anim"><i class="fab fa-facebook-messenger"></i></a>
+                                <a href="https://wa.me/963944600309?text=استفسار عن وحدات المعالجة" target="_blank" class="icon-btn whatsapp mx-1 pulse-icon-anim"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card product-card">
+                        <div class="img-wrapper">
+                             <img src="https://scontent.fist14-1.fna.fbcdn.net/v/t1.6435-9/89822951_595011891096020_4840195445558870016_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5JFyNE1tSAgQ7kNvwG0X_Sh&_nc_oc=AdlW5PI_3fIMRxR3Lh7QFKVvLguAkXVvi5pOVSozuiTCGYKEiUHb9zJlwTyttHuCOCY&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=rqpzhOB99UgBKe4tapuMyg&oh=00_AfmpofIBE9-QQvcFXL_4c5KA1DtbKPHLO-3GZ1pqHhxRCA&oe=69616E8E" alt="خط أعلاف">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="product-title card-title fs-5">خطوط الأعلاف</h5>
+                            <p class="card-text text-muted flex-grow-1 small">خطوط متكاملة (دواجن، أسماك، مواشي).</p>
+                            <button class="btn btn-outline-dark rounded-pill btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modalProduct2">التفاصيل</button>
+                            <div class="contact-icons-row mt-3 pt-2 border-top">
+                                <a href="https://m.me/refae3005" target="_blank" class="icon-btn messenger mx-1 pulse-icon-anim"><i class="fab fa-facebook-messenger"></i></a>
+                                <a href="https://wa.me/963944600309?text=استفسار عن خطوط الأعلاف" target="_blank" class="icon-btn whatsapp mx-1 pulse-icon-anim"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card product-card">
+                          <div class="img-wrapper">
+                            <img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/481945201_1690639361533262_4732355691628641363_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Du63uX1KtI4Q7kNvwFTMTRc&_nc_oc=Adl3ZU7LHzW73Sl5oxnaJ7qLz1kRxaFrCwUsP7uRNTUbufSU7So3GekqYfVCXGJq3UY&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=Ldf45vUsmlJuSvI1YXWNqA&oh=00_AfnrJ_d3KR69Cn0MPNDrMjmrQvoKo8c8ZDJsC6iwcU0Z2A&oe=693FCE4B" alt="حلول صناعية">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="product-title card-title fs-5">حلول صناعية</h5>
+                            <p class="card-text text-muted flex-grow-1 small">خطوط شيبس، معامل زيوت، ومطاحن.</p>
+                            <button class="btn btn-outline-dark rounded-pill btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modalProduct3">التفاصيل</button>
+                            <div class="contact-icons-row mt-3 pt-2 border-top">
+                                <a href="https://m.me/refae3005" target="_blank" class="icon-btn messenger mx-1 pulse-icon-anim"><i class="fab fa-facebook-messenger"></i></a>
+                                <a href="https://wa.me/963944600309?text=استفسار عن الحلول الصناعية" target="_blank" class="icon-btn whatsapp mx-1 pulse-icon-anim"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card product-card">
+                        <div class="img-wrapper">
+                            <img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/421890230_1428294631373177_1194097068270619172_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=110&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=Oz1TCQ-BxmwQ7kNvwH_0pIJ&_nc_oc=AdnYzJB4XixE0DJdw1AwkjN4CIhN-jdgYHXi5uRrOHXgGl3ekIF0h1E86e7KwZRjCMk&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=Ovk8a-mRkwG1TX7d3gXAHQ&oh=00_AfmT3667XMj3qxvu53TfmwOPPQfDztL9pdZRqDW9-gar2w&oe=693FB81F" alt="فرز لوني">
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="product-title card-title fs-5">الفرز اللوني</h5>
+                            <p class="card-text text-muted flex-grow-1 small">تقنيات السورتكس لضمان نقاء المنتج.</p>
+                            <button class="btn btn-outline-dark rounded-pill btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modalProduct4">التفاصيل</button>
+                            <div class="contact-icons-row mt-3 pt-2 border-top">
+                                <a href="https://m.me/refae3005" target="_blank" class="icon-btn messenger mx-1 pulse-icon-anim"><i class="fab fa-facebook-messenger"></i></a>
+                                <a href="https://wa.me/963944600309?text=استفسار عن السورتكس" target="_blank" class="icon-btn whatsapp mx-1 pulse-icon-anim"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 text-white text-center" style="background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));" data-aos="fade-in">
+        <div class="container">
+             <h3 class="mb-4 fw-bold">هل تخطط لإنشاء مصنع جديد؟</h3>
+             <p class="lead mb-4 opacity-75">دراسات جدوى وتصميم حلول بأيدي خبراء.</p>
+             
+             <div class="smart-contact-container" id="contactHub">
+                <div class="social-popup-menu">
+                    <a href="https://wa.me/963944600309" target="_blank" class="social-item si-whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://m.me/refae3005" target="_blank" class="social-item si-messenger"><i class="fab fa-facebook-messenger"></i></a>
+                    <a href="https://www.facebook.com/refae3005" target="_blank" class="social-item si-fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/refae3005/" target="_blank" class="social-item si-insta"><i class="fab fa-instagram"></i></a>
+                </div>
+                <button class="main-action-btn" onclick="toggleContactMenu()">
+                    <i class="fas fa-headset"></i>
+                </button>
+                <p class="mt-3 text-white fw-bold small">اضغط للتواصل المباشر</p>
+             </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4" data-aos="fade-up">
+                    <h5 class="d-flex align-items-center"><img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/308647124_603850521439802_1770100278360064119_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=E8QlippjJnoQ7kNvwHqBmON&_nc_oc=AdkmvJCiASl9fQy4ihFGLuInOxB3EtBcOV0BP4vGaNQv7K8DwKHkIQRWfsXU-MHDSrs&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=Zk2SHwaY8n-s5Ovnbs2LYg&oh=00_Afms40hktD18mt5r_6wn-JuUK4r3iXoeCAGyz6qaRcZU-g&oe=693FC85A" style="height:35px; margin-left:10px; border-radius:50%;"> مؤسسة الرفاعي</h5>
+                    <p class="opacity-75 small">المراكز الرئيسية: سوريا - حلب. الفروع: اللاذقية - الصين. نلتزم بالجودة والابتكار.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/refae3005" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/963944600309" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <h5>معلومات التواصل</h5>
+                    <ul class="list-unstyled opacity-75 small">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-accent"></i> حلب - المنطقة الصناعية (الشيخ نجار)</li>
+                        <li class="mb-2"><i class="fas fa-mobile-alt me-2 text-accent"></i> +963 944 600 309</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h5>خدمات سريعة</h5>
+                    <ul class="list-unstyled small">
+                        <li><a class="text-decoration-none text-reset" href="#">خطوط أعلاف</a></li>
+                        <li><a class="text-decoration-none text-reset" href="#">مطاحن ومجارش</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center opacity-50 small mt-3 pt-3 border-top border-secondary">
+                <p class="mb-0">جميع الحقوق محفوظة © 2025 لمؤسسة الرفاعي للصناعة والتجارة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/963944600309" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <div class="modal fade" id="modalProduct1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header text-white" style="background-color: var(--primary-color);">
+                    <h5 class="modal-title">وحدات المعالجة الحديثة</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5 mb-3"><img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/480499722_1145481980609984_7763837763332539920_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=woO4haog2mcQ7kNvwFhTPKt&_nc_oc=AdkNyDFBhoqlqbkxicoU6zREHjr4sRHyuzw3lFl048w0h_Es27Z0B5xcI8C_MUTQxUs&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=wEAaaqyGjzOiW-jIsYDUKg&oh=00_AflsU6KCVVeJ-tTHsYvLBPuP5PGGWiTs_aJFjRaO8xJYNA&oe=693FB918" class="img-fluid rounded" alt="وحدة معالجة"></div>
+                        <div class="col-md-7">
+                            <h4 class="text-accent mb-3">نظام تنظيف وغربلة</h4>
+                            <p>تنظيف الحبوب والمحاصيل الزراعية من الشوائب والأتربة بأعلى كفاءة.</p>
+                            <ul class="list-unstyled small">
+                                <li><i class="fas fa-check text-success me-2"></i> غربال اهتزازي.</li>
+                                <li><i class="fas fa-check text-success me-2"></i> نظام شفط غبار.</li>
+                                <li><i class="fas fa-check text-success me-2"></i> طاقة إنتاجية عالية.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="https://wa.me/963944600309?text=استفسار عن وحدات المعالجة" target="_blank" class="btn btn-gold rounded-pill">تواصل واتساب</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="modalProduct2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header text-white" style="background-color: var(--primary-color);">
+                    <h5 class="modal-title">خطوط إنتاج الأعلاف</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5 mb-3"><img src="https://scontent.fist14-1.fna.fbcdn.net/v/t1.6435-9/89822951_595011891096020_4840195445558870016_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5JFyNE1tSAgQ7kNvwG0X_Sh&_nc_oc=AdlW5PI_3fIMRxR3Lh7QFKVvLguAkXVvi5pOVSozuiTCGYKEiUHb9zJlwTyttHuCOCY&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=rqpzhOB99UgBKe4tapuMyg&oh=00_AfmpofIBE9-QQvcFXL_4c5KA1DtbKPHLO-3GZ1pqHhxRCA&oe=69616E8E" class="img-fluid rounded" alt="خط أعلاف"></div>
+                        <div class="col-md-7">
+                            <h4 class="text-accent mb-3">فل أوتوماتيك</h4>
+                            <p>خطوط متكاملة لأعلاف الدواجن والأسماك.</p>
+                            <ul class="list-unstyled small">
+                                <li>1. استقبال وجرش.</li>
+                                <li>2. خلط وتجانس.</li>
+                                <li>3. كبس (Pelleting).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="https://wa.me/963944600309?text=استفسار عن خطوط الأعلاف" target="_blank" class="btn btn-gold rounded-pill">طلب عرض سعر</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProduct3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header text-white" style="background-color: var(--primary-color);">
+                    <h5 class="modal-title">حلول صناعية (تسليم مفتاح)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5 mb-3"><img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/481945201_1690639361533262_4732355691628641363_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Du63uX1KtI4Q7kNvwFTMTRc&_nc_oc=Adl3ZU7LHzW73Sl5oxnaJ7qLz1kRxaFrCwUsP7uRNTUbufSU7So3GekqYfVCXGJq3UY&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=Ldf45vUsmlJuSvI1YXWNqA&oh=00_AfnrJ_d3KR69Cn0MPNDrMjmrQvoKo8c8ZDJsC6iwcU0Z2A&oe=693FCE4B" class="img-fluid rounded" alt="حلول صناعية"></div>
+                        <div class="col-md-7">
+                            <h4 class="text-accent mb-3">مشاريع متكاملة</h4>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-industry me-2"></i> مطاحن الدقيق.</li>
+                                <li><i class="fas fa-oil-can me-2"></i> معامل تكرير الزيوت.</li>
+                                <li><i class="fas fa-cookie-bite me-2"></i> خطوط الشيبس.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="https://wa.me/963944600309?text=استفسار عن المشاريع الصناعية" target="_blank" class="btn btn-gold rounded-pill">استشارة مجانية</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProduct4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header text-white" style="background-color: var(--primary-color);">
+                    <h5 class="modal-title">تقنيات الفرز اللوني</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5 mb-3"><img src="https://scontent.fist14-1.fna.fbcdn.net/v/t39.30808-6/421890230_1428294631373177_1194097068270619172_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=110&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=Oz1TCQ-BxmwQ7kNvwH_0pIJ&_nc_oc=AdnYzJB4XixE0DJdw1AwkjN4CIhN-jdgYHXi5uRrOHXgGl3ekIF0h1E86e7KwZRjCMk&_nc_zt=23&_nc_ht=scontent.fist14-1.fna&_nc_gid=Ovk8a-mRkwG1TX7d3gXAHQ&oh=00_AfmT3667XMj3qxvu53TfmwOPPQfDztL9pdZRqDW9-gar2w&oe=693FB81F" class="img-fluid rounded" alt="فرز لوني"></div>
+                        <div class="col-md-7">
+                            <h4 class="text-accent mb-3">Sortex</h4>
+                            <p>فرز الحبوب حسب اللون والشكل لضمان نقاء 99.9%.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">إغلاق</button>
+                    <a href="https://wa.me/963944600309?text=استفسار عن السورتكس" target="_blank" class="btn btn-gold rounded-pill">تواصل واتساب</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', once: true, mirror: false });
+        window.addEventListener('load', function() { setTimeout(function() { document.body.classList.add('loaded'); }, 1500); });
+
+        function toggleContactMenu() {
+            const container = document.getElementById('contactHub');
+            const btn = container.querySelector('.main-action-btn');
+            container.classList.toggle('open');
+            const icon = btn.querySelector('i');
+            if (container.classList.contains('open')) {
+                icon.classList.remove('fa-headset'); icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times'); icon.classList.add('fa-headset');
+            }
+        }
+    </script>
+</body>
+</html>
